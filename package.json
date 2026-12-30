@@ -17,5 +17,13 @@
     "express": "5.3.0",
     "multer": "2.5.0",
     "yauzl": "3.4.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/krosk93/xatvisor.git"
+  },
+  "homepage": "https://github.com/krosk93/xatvisor#readme",
+  "bugs": {
+    "url": "https://github.com/krosk93/xatvisor/issues"
   }
 }
