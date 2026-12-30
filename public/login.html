@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f7a55">
+  <title>XatVisor · Accés</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="login-body">
+  <main class="login-wrap">
+    <section class="login-card" aria-labelledby="loginTitle">
+      <div class="login-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.8-.8L3 21l1.7-4.8A8.3 8.3 0 0 1 3.6 11.5a8.4 8.4 0 0 1 9-8.4 8.4 8.4 0 0 1 8.4 8.4Z"/></svg>
+        </span>
+        <span class="brand-name">XatVisor</span>
+      </div>
+
+      <h1 id="loginTitle">Accés restringit</h1>
+      <p class="login-sub">Introdueix la contrasenya per obrir l'arxiu de xats de WhatsApp.</p>
+
+      <form id="loginForm" novalidate>
+        <label for="password" class="field-label">Contrasenya</label>
+        <div class="password-field">
+          <input id="password" name="password" type="password" autocomplete="current-password" autofocus required placeholder="Contrasenya d'accés" aria-describedby="loginError">
+          <button type="button" id="togglePassword" class="password-toggle" aria-label="Mostra la contrasenya" title="Mostra la contrasenya">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <p id="loginError" class="form-error" role="alert" hidden></p>
+        <button type="submit" id="loginBtn" class="btn btn-primary btn-block btn-lg">Entra</button>
+      </form>
+
+      <p class="login-foot">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        Només contrasenya · sense usuari
+      </p>
+    </section>
+  </main>
+  <script src="/login.js" defer></script>
+</body>
+</html>

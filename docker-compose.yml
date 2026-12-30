@@ -1,0 +1,59 @@
+services:
+  # Contenidor d'inicialització: genera una sola vegada el secret de sessió
+  # (32 bytes aleatoris en hexadecimal) dins del volum xatvisor-secret.
+  # Si el secret ja existeix, no el sobreescriu, per no invalidar les sessions.
+  tasca:
+    image: alpine:3.21
+    container_name: tasca
+    restart: "no"
+    command:
+      - sh
+      - -c
+      - |
+        set -eu
+        mkdir -p /run/xatvisor
+        if [ ! -s /run/xatvisor/session_secret ]; then
+          umask 077
+          head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n' > /run/xatvisor/session_secret
+        fi
+        # 1000 és l'UID de l'usuari "node" de la imatge de l'aplicació.
+        chown 1000:1000 /run/xatvisor/session_secret
+        chmod 600 /run/xatvisor/session_secret
+    volumes:
+      - secret:/run/xatvisor
+
+  xatvisor:
+    # Imatge precompilada per GitHub Actions i publicada a GHCR.
+    # No es construeix res des d'aquest docker-compose.
+    image: ghcr.io/krosk93/xatvisor:latest
+    container_name: xatvisor
+    depends_on:
+      tasca:
+        condition: service_completed_successfully
+    ports:
+      - "${HOST_PORT:-3000}:3000"
+    environment:
+      # Obligatòria: contrasenya d'accés (només contrasenya, sense usuari).
+      CHAT_PASSWORD: ${CHAT_PASSWORD:?Defineix CHAT_PASSWORD al fitxer .env o a l'entorn}
+      # El secret el genera el contenidor "tasca" al volum xatvisor-secret.
+      SESSION_SECRET_FILE: /run/xatvisor/session_secret
+      # Opcional: si s'informa, té prioritat sobre el fitxer anterior.
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      SESSION_TTL_DAYS: ${SESSION_TTL_DAYS:-30}
+      COOKIE_SECURE: ${COOKIE_SECURE:-auto}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-2048}
+      MAX_EXTRACT_MB: ${MAX_EXTRACT_MB:-4096}
+      MAX_FILES: ${MAX_FILES:-10000}
+      MAX_CHAT_TXT_MB: ${MAX_CHAT_TXT_MB:-100}
+    volumes:
+      # Volum nomenat creat per Docker Compose (no és un bind mount local).
+      - dades:/data
+      - secret:/run/xatvisor:ro
+    restart: unless-stopped
+
+volumes:
+  dades:
+    name: xatvisor-data
+  secret:
+    name: xatvisor-secret
